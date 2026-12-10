@@ -58,6 +58,7 @@ public class MarketUpdateV3 {
         private long ltq;
         private double cp;
         private Double iep;
+        private Double ctsVwap;
 
         public double getLtp() {
             return ltp;
@@ -99,6 +100,14 @@ public class MarketUpdateV3 {
             this.iep = iep;
         }
 
+        public Double getCtsVwap() {
+            return ctsVwap;
+        }
+
+        public void setCtsVwap(Double ctsVwap) {
+            this.ctsVwap = ctsVwap;
+        }
+
         @Override
         public String toString() {
             return "LTPC{" +
@@ -107,6 +116,7 @@ public class MarketUpdateV3 {
                     ", ltq=" + ltq +
                     ", cp=" + cp +
                     ", iep=" + iep +
+                    ", ctsVwap=" + ctsVwap +
                     '}';
         }
     }
@@ -714,6 +724,7 @@ public class MarketUpdateV3 {
         private Map<String, MarketStatus> segmentStatus;
         private Map<String, StatusInfo> casMarketStatus;
         private Map<String, StatusInfo> preOpenSessionStatus;
+        private Map<String, StatusInfo> expiringIndexStatus;
 
         public Map<String, MarketStatus> getSegmentStatus() {
             return segmentStatus;
@@ -739,12 +750,21 @@ public class MarketUpdateV3 {
             this.preOpenSessionStatus = preOpenSessionStatus;
         }
 
+        public Map<String, StatusInfo> getExpiringIndexStatus() {
+            return expiringIndexStatus;
+        }
+
+        public void setExpiringIndexStatus(Map<String, StatusInfo> expiringIndexStatus) {
+            this.expiringIndexStatus = expiringIndexStatus;
+        }
+
         @Override
         public String toString() {
             return "MarketInfo{" +
                     "segmentStatus=" + segmentStatus +
                     ", casMarketStatus=" + casMarketStatus +
                     ", preOpenSessionStatus=" + preOpenSessionStatus +
+                    ", expiringIndexStatus=" + expiringIndexStatus +
                     '}';
         }
     }
